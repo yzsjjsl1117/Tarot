@@ -551,8 +551,8 @@ function drawCards(count) {
     for (let i = 0; i < count; i++) {
         let card;
 
-        // 单张牌模式：10%概率抽到彩蛋牌（永劫或宇宙）
-        if (currentMode === 'single' && Math.random() < 0.1) {
+        // 单张牌模式：5%概率抽到彩蛋牌（永劫或宇宙）
+        if (currentMode === 'single' && Math.random() < 0.05) {
             // 从彩蛋牌中随机选择（id: 22-23）
             const easterEggCards = tarotCards.filter(c => c.id >= 22);
             card = easterEggCards[Math.floor(Math.random() * easterEggCards.length)];
@@ -563,7 +563,8 @@ function drawCards(count) {
             card = shuffled[i % shuffled.length];
         }
 
-        const isReversed = Math.random() < 0.5;
+        // 彩蛋牌（永劫、宇宙）始终为正位，增强惊喜感
+        const isReversed = card.isEasterEgg ? false : Math.random() < 0.5;
         drawn.push({
             card: card,
             reversed: isReversed
